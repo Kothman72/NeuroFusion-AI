@@ -1,0 +1,140 @@
+{
+  "modules": [
+    {
+      "key": "epilepsy",
+      "title": "Epilepsy Type Classifier",
+      "summary": "Predicts the epilepsy type from seizure characteristics, triggers and medical history.",
+      "disease": "Epilepsy",
+      "modality": "Clinical / seizure features (tabular, 33 variables)",
+      "family": "Machine learning",
+      "kind": "clinical",
+      "model": "Scikit-learn pipeline: imputation + one-hot encoding + HistGradientBoosting",
+      "inputs": "Patient profile, seizure characteristics, triggers, history and imaging findings",
+      "classes": [
+        "Focal Epilepsy",
+        "Generalized Epilepsy",
+        "No_Epilepsy",
+        "Structural Epilepsy",
+        "Unknown Epilepsy"
+      ],
+      "path": "epilepsy",
+      "modelFiles": [
+        "models/epilepsy/epilepsy_pipeline.joblib",
+        "models/epilepsy/metadata.json"
+      ],
+      "source": "Kaggle: rahulkumarcodefiles/epilepsy-dataset (CC0)"
+    },
+    {
+      "key": "stroke_clinical",
+      "title": "Clinical Stroke Risk Predictor",
+      "summary": "Estimates stroke risk from routine clinical values, with a balanced or high-sensitivity mode.",
+      "disease": "Cerebral stroke (risk)",
+      "modality": "Clinical data (tabular, 10 variables)",
+      "family": "Machine learning",
+      "kind": "clinical",
+      "model": "Soft-voting ensemble: Logistic Regression (splines) + HistGradientBoosting + XGBoost",
+      "inputs": "Demographics, hypertension, heart disease, glucose, BMI, smoking status",
+      "classes": [
+        "No stroke",
+        "Stroke"
+      ],
+      "path": "stroke-clinical",
+      "modelFiles": [
+        "models/stroke_clinical/stroke_pipeline.joblib",
+        "models/stroke_clinical/model_metadata.json"
+      ],
+      "source": "Kaggle: shashwatwork Cerebral Stroke Prediction - Imbalanced Dataset"
+    },
+    {
+      "key": "alzheimer",
+      "title": "Alzheimer's MRI Classifier",
+      "summary": "Stages dementia from a brain MRI slice and reports confidence and uncertainty.",
+      "disease": "Alzheimer's disease / dementia",
+      "modality": "Brain MRI (128x128 RGB)",
+      "family": "Deep learning",
+      "kind": "mri",
+      "model": "Convolutional neural network (Keras 3, TensorFlow backend)",
+      "inputs": "One brain MRI slice (JPG / PNG)",
+      "classes": [
+        "MildDemented",
+        "ModerateDemented",
+        "NonDemented",
+        "VeryMildDemented"
+      ],
+      "path": "alzheimer",
+      "modelFiles": [
+        "models/alzheimer/best_model.keras"
+      ],
+      "source": "Kaggle notebook kothman72yahoocom/khaledmri-alzheimerclassification"
+    },
+    {
+      "key": "brain_tumor",
+      "title": "Brain Tumor MRI Classifier",
+      "summary": "Recognises 10 tumor types across T1, T1C+ and T2 MRI sequences.",
+      "disease": "Brain tumors",
+      "modality": "Brain MRI (224x224 RGB; T1, T1C+, T2 sequences)",
+      "family": "Deep learning",
+      "kind": "mri",
+      "model": "Convolutional neural network (Keras 3, TensorFlow backend)",
+      "inputs": "One brain MRI image (JPG / PNG / BMP)",
+      "classes": [
+        "Astrocytoma T1",
+        "Astrocytoma T1C+",
+        "Astrocytoma T2",
+        "Ependymoma T1",
+        "Ependymoma T1C+",
+        "Ependymoma T2",
+        "Glioma T1",
+        "Glioma T1C+",
+        "Glioma T2",
+        "Hemangiopericytoma T1",
+        "Hemangiopericytoma T1C+",
+        "Hemangiopericytoma T2",
+        "Meningioma T1",
+        "Meningioma T1C+",
+        "Meningioma T2",
+        "Neurocytoma T1",
+        "Neurocytoma T1C+",
+        "Neurocytoma T2",
+        "Normal T1",
+        "Normal T1C+",
+        "Normal T2",
+        "Oligodendroglioma T1",
+        "Oligodendroglioma T1C+",
+        "Oligodendroglioma T2",
+        "Other T1",
+        "Other T1C+",
+        "Other T2",
+        "Schwannoma T1",
+        "Schwannoma T1C+",
+        "Schwannoma T2"
+      ],
+      "path": "brain-tumor",
+      "modelFiles": [
+        "models/brain_tumor/best_brain_tumor_model.keras"
+      ],
+      "source": "Kaggle notebook kothman72yahoocom/khaled-braintumor-mri-classification"
+    },
+    {
+      "key": "stroke_ct",
+      "title": "Brain CT Stroke Classifier",
+      "summary": "Separates bleeding, ischemic stroke and normal brain CT slices.",
+      "disease": "Stroke (hemorrhagic / ischemic)",
+      "modality": "Brain CT slice (128x128 grayscale)",
+      "family": "Deep learning",
+      "kind": "ct",
+      "model": "Convolutional neural network (Keras 3, TensorFlow backend)",
+      "inputs": "One axial brain CT slice (PNG / JPG / BMP / TIFF)",
+      "classes": [
+        "Bleeding",
+        "Ischemia",
+        "Normal"
+      ],
+      "path": "stroke-ct",
+      "modelFiles": [
+        "models/stroke_ct/brain_stroke_cnn.keras"
+      ],
+      "source": "Kaggle notebook kothman72yahoocom/othman-72-brainct-strokeclassification"
+    }
+  ]
+}

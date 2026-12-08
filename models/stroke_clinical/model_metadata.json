@@ -1,0 +1,98 @@
+{
+  "model": "Soft-voting ensemble: Logistic Regression (splines) + HistGradientBoosting + XGBoost",
+  "thresholds": {
+    "balanced": 0.08562987523673639,
+    "screening": 0.028495880263378168
+  },
+  "raw_features": [
+    "gender",
+    "age",
+    "hypertension",
+    "heart_disease",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "avg_glucose_level",
+    "bmi",
+    "smoking_status"
+  ],
+  "categories": {
+    "gender": [
+      "Female",
+      "Male",
+      "Other"
+    ],
+    "ever_married": [
+      "No",
+      "Yes"
+    ],
+    "work_type": [
+      "Govt_job",
+      "Never_worked",
+      "Private",
+      "Self-employed",
+      "children"
+    ],
+    "Residence_type": [
+      "Rural",
+      "Urban"
+    ],
+    "smoking_status": [
+      "formerly smoked",
+      "never smoked",
+      "smokes"
+    ]
+  },
+  "numeric_ranges": {
+    "age": [
+      0.08,
+      82.0
+    ],
+    "avg_glucose_level": [
+      55.0,
+      291.05
+    ],
+    "bmi": [
+      10.3,
+      97.6
+    ]
+  },
+  "test_metrics": {
+    "default 0.5": {
+      "Accuracy": 0.9819124423963134,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "ROC AUC": 0.8441078505445363,
+      "PR AUC": 0.09163374675068864
+    },
+    "balanced": {
+      "Accuracy": 0.9501152073732719,
+      "Precision": 0.08928571428571429,
+      "Recall": 0.1910828025477707,
+      "F1": 0.12170385395537525,
+      "ROC AUC": 0.8441078505445363,
+      "PR AUC": 0.09163374675068864
+    },
+    "screening": {
+      "Accuracy": 0.816705069124424,
+      "Precision": 0.06807228915662651,
+      "Recall": 0.7197452229299363,
+      "F1": 0.12438084755090809,
+      "ROC AUC": 0.8441078505445363,
+      "PR AUC": 0.09163374675068864
+    }
+  },
+  "cv_oof": {
+    "roc_auc": 0.8670102260036197,
+    "pr_auc": 0.10401019442620889
+  },
+  "stroke_base_rate": 0.01804147465437788,
+  "versions": {
+    "python": "3.13.17",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

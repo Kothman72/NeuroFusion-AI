@@ -1,0 +1,58 @@
+/* NeuroFusion AI – light touches on top of the native theme (.streamlit/config.toml).
+   Only keyed containers (.st-key-*) are targeted, never Streamlit's private class names. */
+
+.st-key-hero {
+  background:
+    radial-gradient(520px 240px at 92% 0%, rgb(255 255 255 / 18%), transparent 70%),
+    linear-gradient(135deg, #0f5560 0%, #146b78 45%, #5b45c2 100%);
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  box-shadow: 0 12px 32px rgb(15 85 96 / 25%);
+}
+.st-key-hero .nf-eyebrow {
+  margin: 0 0 .5rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #bff1f8;
+}
+.st-key-hero .nf-title {
+  margin: 0 0 .6rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.15;
+  color: #fff;
+}
+.st-key-hero .nf-sub {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #e8f6f8;
+}
+
+[class*="st-key-card_"] {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+[class*="st-key-card_"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgb(15 85 96 / 18%);
+}
+
+.nf-step {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: .5rem;
+  border-radius: 50%;
+  background: #146b78;
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="st-key-card_"] { transition: none; }
+  [class*="st-key-card_"]:hover { transform: none; }
+}

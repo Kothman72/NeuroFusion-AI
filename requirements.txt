@@ -1,0 +1,45 @@
+# NeuroFusion AI - one shared environment for every subsystem (Python 3.13, 64-bit).
+#
+# Conflicts resolved from the five original requirement files:
+#   * scikit-learn 1.7.2 (epilepsy) vs 1.9.1 (stroke, tumor, CT)  -> 1.9.1
+#   * numpy 2.2.6 (epilepsy) vs 2.5.5 (others) vs TensorFlow's cap  -> numpy 2.5.x
+#   * pandas 2.3.3 (epilepsy) vs 3.1.2 (others)                      -> 3.1.x
+#   * streamlit >=1.57 / >=1.67 / ==1.68.0                            -> 1.68.0
+#   * kaggle >=1.6 / >=2.0 / >=2.2.5                                  -> >=2.2.5
+#   * opencv-python (CT) is headless-only in the app                  -> opencv-python-headless
+# Exact resolved versions are recorded in requirements.lock.txt.
+
+# --- Web application ---
+streamlit==1.68.0
+python-dotenv>=1.0.0
+
+# --- Core scientific stack ---
+numpy>=2.2.6,<2.6
+pandas>=2.3.3,<3.2
+scipy>=1.15
+pillow>=10.0.0
+opencv-python-headless>=4.10
+
+# --- Classical machine learning (epilepsy + clinical stroke) ---
+scikit-learn==1.9.1
+joblib>=1.5.2
+xgboost==3.4.1
+
+# --- Deep learning (Alzheimer MRI, brain tumor MRI, brain CT stroke) ---
+tensorflow>=2.22,<2.23
+keras>=3.15
+
+# --- Model download from Kaggle notebook outputs / dataset download ---
+kaggle>=2.2.5
+kagglehub>=1.0.3
+
+# --- Notebooks and plotting (training notebooks of every subsystem) ---
+matplotlib>=3.10
+seaborn>=0.13.2
+ipykernel>=6.30
+nbclient>=0.10.2
+nbconvert>=7.17
+nbformat>=5.10
+
+# --- Tests ---
+pytest>=8.0

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroFusion AI – Multi-neurological disease detection</title>
+  <meta name="description" content="NeuroFusion AI brings five machine-learning and deep-learning models for epilepsy, stroke, Alzheimer's disease and brain tumors into one application.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var saved = localStorage.getItem("nf-theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#modules">Skip to modules</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="NeuroFusion AI home">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        <span>NeuroFusion <b>AI</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#modules">Modules</a>
+        <a href="#how">How it works</a>
+        <a href="#safety">Safety</a>
+      </nav>
+      <div class="header-actions">
+        <span class="status-pill" id="app-status" role="status" data-state="checking">
+          <span class="dot" aria-hidden="true"></span><span id="app-status-text">Checking…</span>
+        </span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-primary" href="/app/">Open application</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Integrated multimodal machine and deep learning framework</p>
+          <h1>One workspace for <span class="gradient-text">five neurological</span> detection models</h1>
+          <p class="lead">Check epilepsy type, stroke risk, Alzheimer's stage, brain tumors and stroke on CT from a single, consistent interface – or combine several findings into one report.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="/app/multimodal">Start a multimodal assessment</a>
+            <a class="btn btn-ghost btn-lg" href="#modules">Browse the models</a>
+          </div>
+          <p class="fineprint">Research and education only – not a medical device.</p>
+        </div>
+        <dl class="stats" id="stats" aria-label="Framework summary">
+          <div><dt>Models</dt><dd data-stat="total">–</dd></div>
+          <div><dt>Ready to use</dt><dd data-stat="ready">–</dd></div>
+          <div><dt>Machine learning</dt><dd data-stat="machineLearning">–</dd></div>
+          <div><dt>Deep learning</dt><dd data-stat="deepLearning">–</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="modules" aria-labelledby="modules-title">
+      <div class="container">
+        <h2 id="modules-title">Find the right model</h2>
+        <p class="section-lead">Tell us what data you have and we will show the models that can use it.</p>
+
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Filter by data type">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="clinical" aria-pressed="false">Clinical data</button>
+            <button class="chip" type="button" data-filter="mri" aria-pressed="false">MRI scan</button>
+            <button class="chip" type="button" data-filter="ct" aria-pressed="false">CT scan</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Search models</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+            <input id="search" type="search" placeholder="Search by condition or model" autocomplete="off">
+          </label>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+
+        <div class="cards" id="cards" aria-busy="true">
+          <p class="loading">Loading models…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><span class="step-number">1</span><h3>Choose a model</h3><p>Pick a module for your data, or open the multimodal assessment to use several at once.</p></li>
+          <li><span class="step-number">2</span><h3>Enter data or upload an image</h3><p>Forms are grouped and pre-filled with sensible defaults. Images are checked before analysis.</p></li>
+          <li><span class="step-number">3</span><h3>Review and export</h3><p>See the finding, confidence and the full probability breakdown, then download a report.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="safety" aria-labelledby="safety-title">
+      <div class="container safety">
+        <div>
+          <h2 id="safety-title">Built for learning, not for diagnosis</h2>
+          <p>The models were trained on public datasets and have not been clinically validated. Scores are not calibrated clinical probabilities, and some classes are known to be less reliable. Never use the output for diagnosis or treatment, and do not enter identifiable patient data.</p>
+        </div>
+        <ul class="checklist">
+          <li>Every page repeats the research-only notice</li>
+          <li>Known model limits are shown next to results</li>
+          <li>Uploaded images are processed in memory</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>NeuroFusion AI – research prototype</span>
+      <a href="/app/system">System &amp; models</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
