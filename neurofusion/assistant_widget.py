@@ -1,7 +1,8 @@
 """Floating care assistant for the Streamlit application.
 
 `mount()` injects the widget script into every page and hands it the user's latest screening results, so the
-assistant can explain them. `remember()` records a result for that purpose.
+assistant can explain them. `remember()` records a result for that purpose. Where only Streamlit is reachable
+(Streamlit Community Cloud) `mount()` shows the built-in version from `assistant_native` instead.
 """
 
 import atexit
@@ -60,8 +61,25 @@ def _ensure_service() -> None:
         time.sleep(0.25)
 
 
+def native_mode() -> bool:
+    """True when the assistant must run inside Streamlit because no second server is reachable.
+
+    That is the case on Streamlit Community Cloud (the app lives under /mount/). NF_ASSISTANT_MODE=native or
+    =widget overrides the detection.
+    """
+    mode = os.environ.get("NF_ASSISTANT_MODE", "").lower()
+    if mode in ("native", "widget"):
+        return mode == "native"
+    return os.environ.get("NF_PORTAL") != "1" and ROOT.as_posix().startswith("/mount/")
+
+
 def mount(page_title: str = "") -> None:
-    """Add the widget to the current page. Call it after the page has rendered so fresh results are included."""
+    """Add the assistant to the current page. Call it after the page has rendered so fresh results are included."""
+    if native_mode():
+        from neurofusion import assistant_native
+
+        assistant_native.mount(page_title)
+        return
     portal = os.environ.get("NF_PORTAL") == "1"
     if not portal:
         _ensure_service()

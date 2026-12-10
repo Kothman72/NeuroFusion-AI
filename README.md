@@ -64,6 +64,18 @@ guidance for warning signs, and no discussion of the system's models, reliabilit
   the app from the same machine.
 * The stand-alone chat page is still available: `streamlit run LLM_Integration\app.py`.
 
+### Streamlit Community Cloud
+
+A hosted Streamlit app exposes only the Streamlit server, so the browser cannot reach the service on port 8600. On Cloud the
+app therefore uses `neurofusion/assistant_native.py` instead: the same floating button, opening a right-side drawer, running
+inside Streamlit with the same retrieval, prompt and guardrails.
+
+1. Push the code, then open the app on share.streamlit.io: **Manage app -> Settings -> Secrets** and add
+   `HF_TOKEN = "hf_..."` (`LLM_Integration/.env` is git-ignored, so it is not deployed).
+2. Reboot the app. The native assistant switches on automatically on Cloud; set `NF_ASSISTANT_MODE = "native"` (or `"widget"`)
+   as a secret to force a mode.
+3. Chats on Cloud live in the visitor's Streamlit session and are not shared with a Node portal.
+
 ## Layout
 
 ```text
@@ -74,6 +86,7 @@ neurofusion/
   kaggle_models.py      shared "download model from Kaggle notebook output" fallback
   selfcheck.py          loads every model and predicts once
   assistant_widget.py   floating Care Assistant on every Streamlit page
+  assistant_native.py   in-Streamlit Care Assistant used on Streamlit Community Cloud
 LLM_Integration/        Care Assistant: chat service, widget, retrieval, guardrails, knowledge/model-guideline.md
 models/<subsystem>/     trained models and metadata
 data/                   epilepsy and stroke CSV datasets
