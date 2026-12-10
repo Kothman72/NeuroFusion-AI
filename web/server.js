@@ -21,19 +21,24 @@ const VENV_PYTHON = path.join(ROOT, ".venv", "Scripts", "python.exe");
 
 let streamlit = null;
 let assistant = null;
+let stopping = false;
 
 function startAssistant() {
   if (process.env.NF_SPAWN_ASSISTANT === "0") return;
   const python = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : "python";
   const folder = path.join(ROOT, "LLM_Integration");
-  assistant = spawn(python, [path.join(folder, "service.py")], {
+  const startedAt = Date.now();
+  const child = spawn(python, [path.join(folder, "service.py")], {
     cwd: folder,
     stdio: ["ignore", "inherit", "inherit"],
     env: { ...process.env, NF_ASSISTANT_PORT: String(ASSISTANT_PORT) },
   });
-  assistant.on("exit", (code) => {
+  assistant = child;
+  child.on("exit", (code) => {
     console.error(`Care assistant service stopped (exit code ${code}).`);
-    assistant = null;
+    if (assistant === child) assistant = null;
+    // Restart after a crash, but not in a tight loop (e.g. when the port is already taken).
+    if (!stopping && Date.now() - startedAt > 10000) setTimeout(startAssistant, 2000);
   });
 }
 
@@ -139,6 +144,7 @@ const server = http.createServer(app);
 server.on("upgrade", proxy.upgrade);
 
 function shutdown() {
+  stopping = true;
   if (streamlit) streamlit.kill();
   if (assistant) assistant.kill();
   server.close(() => process.exit(0));
@@ -147,6 +153,7 @@ function shutdown() {
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
 process.on("exit", () => {
+  stopping = true;
   if (streamlit) streamlit.kill();
   if (assistant) assistant.kill();
 });

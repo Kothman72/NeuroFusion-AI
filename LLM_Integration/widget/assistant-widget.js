@@ -217,12 +217,24 @@
     state.controller = new AbortController();
     let answer = "";
     try {
-      const response = await fetch(`${API}/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: state.messages.slice(-MAX_SENT), context: requestContext() }),
-        signal: state.controller.signal,
-      });
+      const send = () =>
+        fetch(`${API}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: state.messages.slice(-MAX_SENT), context: requestContext() }),
+          signal: state.controller.signal,
+        });
+      // The service may be restarting: retry a couple of times before showing an error.
+      let response;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          response = await send();
+          if (![502, 503, 504].includes(response.status) || attempt >= 2) break;
+        } catch (error) {
+          if (error.name === "AbortError" || attempt >= 2) throw error;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
       if (!response.ok || !response.body) {
         const error = new Error(String(response.status));
         error.status = response.status;
