@@ -7,19 +7,7 @@ const ICONS = {
 };
 const KIND_LABEL = { clinical: "Clinical data", mri: "MRI scan", ct: "CT scan" };
 
-const state = { modules: [], filter: "all", query: "" };
-const $ = (selector) => document.querySelector(selector);
-
-function el(tag, options = {}, children = []) {
-  const node = document.createElement(tag);
-  const { className, text, attrs } = options;
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  for (const [name, value] of Object.entries(attrs || {})) node.setAttribute(name, value);
-  for (const child of children) node.append(child);
-  return node;
-}
-
+const state = { modules: [], filter: "all", query: "", guideByModule: {} };
 function icon(kind) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -58,7 +46,16 @@ function card(module) {
       el("summary", { text: `${module.classes.length} possible results` }),
       classList,
     ]),
-    el("a", { className: "btn btn-primary", text: `Open ${module.title}`, attrs: { href: `/app/${module.path}` } }),
+    el("div", { className: "card-actions" }, [
+      el("a", { className: "btn btn-primary", text: "Open model", attrs: { href: `/app/${module.path}`, "aria-label": `Open ${module.title}` } }),
+      ...(state.guideByModule[module.key]
+        ? [el("a", {
+          className: "btn btn-ghost",
+          text: "Health guide",
+          attrs: { href: `/guide.html#${state.guideByModule[module.key]}`, "aria-label": `Health guide: ${module.disease}` },
+        })]
+        : []),
+    ]),
   ]);
 }
 
@@ -94,9 +91,15 @@ function countUp(node, target) {
 
 async function loadModules() {
   try {
-    const response = await fetch("/api/modules");
-    if (!response.ok) throw new Error(response.statusText);
-    const { summary, modules } = await response.json();
+    const [modulesResponse, guidanceResponse] = await Promise.all([fetch("/api/modules"), fetch("/api/guidance")]);
+    if (!modulesResponse.ok) throw new Error(modulesResponse.statusText);
+    if (guidanceResponse.ok) {
+      const { conditions } = await guidanceResponse.json();
+      for (const condition of conditions) {
+        for (const key of condition.modules) state.guideByModule[key] = condition.key;
+      }
+    }
+    const { summary, modules } = await modulesResponse.json();
     state.modules = modules;
     document.querySelectorAll("[data-stat]").forEach((node) => countUp(node, summary[node.dataset.stat]));
     render();
@@ -104,30 +107,6 @@ async function loadModules() {
     $("#cards").replaceChildren(el("p", { className: "empty", text: "The model list could not be loaded. Reload the page to try again." }));
     $("#cards").setAttribute("aria-busy", "false");
   }
-}
-
-async function pollStatus() {
-  const pill = $("#app-status");
-  const text = $("#app-status-text");
-  try {
-    const response = await fetch("/api/health", { cache: "no-store" });
-    const online = response.ok;
-    pill.dataset.state = online ? "online" : "starting";
-    text.textContent = online ? "Application online" : "Application starting…";
-  } catch {
-    pill.dataset.state = "starting";
-    text.textContent = "Gateway unreachable";
-  }
-}
-
-function setupTheme() {
-  const root = document.documentElement;
-  $("#theme-toggle").addEventListener("click", () => {
-    const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    localStorage.setItem("nf-theme", next);
-  });
 }
 
 function setupFilters() {
@@ -144,8 +123,5 @@ function setupFilters() {
   });
 }
 
-setupTheme();
 setupFilters();
 loadModules();
-pollStatus();
-setInterval(pollStatus, 10000);

@@ -1,0 +1,148 @@
+{
+  "disclaimer": "Research and educational use only. This tool is not a medical device and does not provide a medical diagnosis, treatment or prescription. Its outputs can be wrong. Always consult a qualified healthcare professional about your health. In an emergency, contact your local emergency services immediately.",
+  "uncertainNote": "If a result is uncertain, unexpected or missing, or the system cannot give a reliable recommendation, this does not mean that nothing is wrong. Please consult a doctor or another qualified healthcare professional for proper medical evaluation.",
+  "nextSteps": [
+    "Treat any model result as a prompt for a conversation with a doctor, never as a diagnosis.",
+    "Bring the original scans, reports or clinical records to the appointment, not only the app output.",
+    "Describe your symptoms, when they started and any medicines you take.",
+    "If symptoms are sudden or severe, skip the app and call your local emergency number."
+  ],
+  "emergency": [
+    "Sudden face drooping, arm or leg weakness, or speech difficulty",
+    "Sudden severe headache, loss of vision, confusion or trouble walking",
+    "A seizure lasting more than 5 minutes, repeated seizures, or a first seizure with breathing difficulty",
+    "Loss of consciousness, or a head injury with drowsiness or repeated vomiting"
+  ],
+  "conditions": [
+    {
+      "key": "epilepsy",
+      "title": "Epilepsy",
+      "modules": ["epilepsy"],
+      "modality": "Clinical and seizure-history data (no EEG signal)",
+      "overview": "Epilepsy is a long-term neurological condition in which abnormal bursts of electrical activity in the brain cause recurring, unprovoked seizures. A single seizure does not always mean epilepsy. Doctors group epilepsy by where it starts (focal or generalized) and by cause (for example structural, genetic or infectious). The diagnosis rests on clinical history, an EEG and brain imaging, none of which this app replaces.",
+      "symptoms": [
+        "Temporary confusion, staring spells or loss of awareness",
+        "Uncontrollable jerking or stiffening of the arms and legs",
+        "A warning \"aura\" such as an odd smell, fear or flashing lights",
+        "Brief lapses, eye fluttering or repeated automatic movements",
+        "Tiredness, headache or confusion after a seizure"
+      ],
+      "treatments": [
+        "Anti-seizure medicines, which control seizures in many people and are chosen by a specialist",
+        "Epilepsy surgery or nerve-stimulation devices when medicines are not enough",
+        "Specialist-supervised dietary therapy in selected cases",
+        "Treating an underlying cause, with regular follow-up"
+      ],
+      "recommendations": [
+        "See a doctor or neurologist after any seizure or unexplained loss of awareness, especially a first one",
+        "Keep a seizure diary: date, duration, what happened before and after, possible triggers",
+        "Regular sleep and avoiding known triggers are generally helpful",
+        "Never stop or change prescribed medicine without talking to your doctor",
+        "Ask your care team about safety topics such as driving, swimming and work"
+      ],
+      "urgent": [
+        "A seizure lasting more than 5 minutes or repeating without recovery in between",
+        "A seizure in water, with injury, during pregnancy, or a first seizure with breathing difficulty"
+      ],
+      "resultNote": "\"No Epilepsy\" does not exclude epilepsy. \"Unknown Epilepsy\" is the least reliable output and means the picture is unclear and needs a specialist."
+    },
+    {
+      "key": "stroke",
+      "title": "Stroke",
+      "modules": ["stroke_clinical", "stroke_ct"],
+      "modality": "Clinical data (risk) and brain CT (bleeding / ischemia / normal)",
+      "overview": "A stroke happens when blood flow to part of the brain is blocked (ischemic) or a blood vessel in the brain bursts (hemorrhagic). A brief \"mini-stroke\" (TIA) is a warning sign. Stroke is a medical emergency, and fast care strongly affects recovery. The clinical risk model only estimates risk from routine values, and the CT model only looks for patterns on one image. Neither can detect a stroke as it happens.",
+      "symptoms": [
+        "Face drooping on one side",
+        "Arm or leg weakness or numbness, usually on one side",
+        "Slurred, confused or lost speech",
+        "Sudden vision loss or double vision",
+        "Sudden dizziness, loss of balance or confusion",
+        "Sudden severe headache without a known cause"
+      ],
+      "treatments": [
+        "Emergency hospital care after brain imaging, decided by a stroke team",
+        "Clot-dissolving medicine or clot removal for ischemic stroke within a limited time window",
+        "Controlling bleeding and pressure, sometimes surgery, for hemorrhagic stroke",
+        "Rehabilitation such as physiotherapy, speech and occupational therapy",
+        "Doctor-managed prevention of high blood pressure, diabetes, high cholesterol and heart-rhythm problems"
+      ],
+      "recommendations": [
+        "Sudden stroke symptoms: call your local emergency number at once, do not drive yourself and do not use this app",
+        "A raised risk result is a reason to book a check-up for blood pressure, glucose, cholesterol and heart rhythm",
+        "Generally helpful habits: do not smoke, limit alcohol, stay active, keep a healthy weight, eat less salt",
+        "A low-risk or Normal result is not a guarantee: act on symptoms regardless of the score",
+        "A flagged CT image should be reviewed urgently by a radiologist or neurologist"
+      ],
+      "urgent": [
+        "Any sudden face, arm or speech change (FAST: Face, Arm, Speech, Time)",
+        "Sudden severe headache, vision loss or collapse"
+      ],
+      "resultNote": "The clinical risk model has low precision at every threshold, so many flags are false alarms and it misses some strokes. A Normal CT result does not exclude an early stroke."
+    },
+    {
+      "key": "alzheimer",
+      "title": "Alzheimer's disease and dementia",
+      "modules": ["alzheimer"],
+      "modality": "Brain MRI slice",
+      "overview": "Alzheimer's disease is the most common cause of dementia, a gradual decline in memory, thinking and daily functioning. Other conditions, some of them treatable, can cause similar problems, for example thyroid disease, vitamin deficiency, depression or medicine side effects. Diagnosis is clinical and uses history, cognitive tests, blood tests and imaging. A single MRI slice cannot diagnose it.",
+      "symptoms": [
+        "Memory loss that disrupts daily life, such as repeating questions",
+        "Difficulty planning, solving problems or finishing familiar tasks",
+        "Confusion about time or place, getting lost",
+        "Trouble finding words, misplacing things, poor judgment",
+        "Mood or personality changes and withdrawal"
+      ],
+      "treatments": [
+        "Medicines that may ease some symptoms, decided only by a specialist",
+        "Management of related conditions such as blood pressure, diabetes, hearing, mood and sleep",
+        "Cognitive and occupational support, routines and home-safety measures",
+        "Support for carers and planning ahead for care and legal matters"
+      ],
+      "recommendations": [
+        "Book a visit with a primary-care doctor for persistent memory or thinking changes, who can look for reversible causes and refer on",
+        "Bring a trusted family member and a list of current medicines",
+        "Brain-healthy habits: physical activity, balanced diet, controlling blood pressure and diabetes, not smoking, treating hearing loss, staying socially active",
+        "A \"NonDemented\" result does not mean memory is healthy"
+      ],
+      "urgent": [
+        "Sudden worsening confusion",
+        "A person with dementia who is in danger or a risk to themselves"
+      ],
+      "resultNote": "\"VeryMildDemented\" is hard to tell apart even for specialists and should not cause alarm without a professional assessment. The training data was augmented, so reported accuracy is probably optimistic."
+    },
+    {
+      "key": "brain_tumor",
+      "title": "Brain tumors",
+      "modules": ["brain_tumor"],
+      "modality": "Brain MRI (T1, T1C+, T2)",
+      "overview": "A brain tumor is an abnormal growth of cells in or around the brain. Tumors may start in the brain or spread from elsewhere, and may be slow-growing or aggressive, but even slow-growing ones can cause problems by pressing on the brain. Only specialist imaging review and, usually, a tissue sample can establish the type and grade.",
+      "symptoms": [
+        "New or changing headaches, often worse in the morning",
+        "Seizures",
+        "Nausea or vomiting without another cause",
+        "Weakness, numbness, balance or coordination problems",
+        "Vision, hearing or speech changes",
+        "Memory, concentration, personality or mood changes"
+      ],
+      "treatments": [
+        "Observation with regular scans for some tumors",
+        "Surgery, radiotherapy or radiosurgery",
+        "Drug therapy such as chemotherapy or targeted treatment",
+        "Supportive care for swelling or seizures, and rehabilitation",
+        "A plan made by a team of neurosurgeons, oncologists and radiologists"
+      ],
+      "recommendations": [
+        "See a doctor promptly for persistent unexplained neurological symptoms or a new kind of headache",
+        "A tumor result is a reason to have the real scans reviewed by a radiologist and specialist, not a diagnosis and not a reason to panic",
+        "Bring the original images and reports to your appointment",
+        "A Normal result does not rule out a tumor"
+      ],
+      "urgent": [
+        "Sudden severe headache, repeated vomiting with drowsiness",
+        "Sudden weakness or loss of consciousness"
+      ],
+      "resultNote": "The model always picks one of its 30 classes, even for an unrelated image, and its scores are not calibrated probabilities of disease."
+    }
+  ]
+}

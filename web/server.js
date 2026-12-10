@@ -8,16 +8,34 @@ const path = require("node:path");
 const express = require("express");
 const { createProxyMiddleware } = require("http-proxy-middleware");
 
-const { modulesWithStatus, summarize } = require("./lib");
+const { modulesWithStatus, summarize, loadGuidance } = require("./lib");
 
 const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT || 3000);
 const STREAMLIT_PORT = Number(process.env.STREAMLIT_PORT || 8501);
 const BASE = "/app";
 const STREAMLIT_URL = `http://127.0.0.1:${STREAMLIT_PORT}`;
+const ASSISTANT_PORT = Number(process.env.NF_ASSISTANT_PORT || 8600);
+const ASSISTANT_URL = `http://127.0.0.1:${ASSISTANT_PORT}`;
 const VENV_PYTHON = path.join(ROOT, ".venv", "Scripts", "python.exe");
 
 let streamlit = null;
+let assistant = null;
+
+function startAssistant() {
+  if (process.env.NF_SPAWN_ASSISTANT === "0") return;
+  const python = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : "python";
+  const folder = path.join(ROOT, "LLM_Integration");
+  assistant = spawn(python, [path.join(folder, "service.py")], {
+    cwd: folder,
+    stdio: ["ignore", "inherit", "inherit"],
+    env: { ...process.env, NF_ASSISTANT_PORT: String(ASSISTANT_PORT) },
+  });
+  assistant.on("exit", (code) => {
+    console.error(`Care assistant service stopped (exit code ${code}).`);
+    assistant = null;
+  });
+}
 
 function startStreamlit() {
   if (process.env.NF_SPAWN_STREAMLIT === "0") return;
@@ -71,6 +89,10 @@ app.get("/api/modules", (req, res) => {
   res.json({ summary: summarize(modules), modules });
 });
 
+app.get("/api/guidance", (req, res) => {
+  res.json(loadGuidance());
+});
+
 app.get("/api/health", async (req, res) => {
   const online = await checkStreamlit();
   res.status(online ? 200 : 503).json({ gateway: "ok", app: online ? "ok" : "starting" });
@@ -81,7 +103,7 @@ const proxy = createProxyMiddleware({
   target: STREAMLIT_URL,
   changeOrigin: true,
   ws: true,
-  pathFilter: BASE,
+  pathFilter: (pathname) => pathname === BASE || pathname.startsWith(`${BASE}/`),
   on: {
     error: (err, req, res) => {
       if (res && typeof res.writeHead === "function" && !res.headersSent) {
@@ -93,7 +115,24 @@ const proxy = createProxyMiddleware({
 });
 app.use(proxy);
 
-app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"], maxAge: "5m" }));
+// The floating care assistant: /assistant/chat (streamed) and /assistant/widget.js.
+const assistantProxy = createProxyMiddleware({
+  target: ASSISTANT_URL,
+  changeOrigin: true,
+  xfwd: true,
+  pathFilter: (pathname) => pathname === "/assistant" || pathname.startsWith("/assistant/"),
+  pathRewrite: { "^/assistant": "" },
+  on: {
+    error: (err, req, res) => {
+      if (res && typeof res.writeHead === "function" && !res.headersSent) {
+        res.writeHead(503, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ error: "The assistant is starting. Please try again in a few seconds." }));
+      }
+    },
+  },
+});
+app.use(assistantProxy);
+app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"], maxAge: 0 }));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, "public", "404.html")));
 
 const server = http.createServer(app);
@@ -101,17 +140,22 @@ server.on("upgrade", proxy.upgrade);
 
 function shutdown() {
   if (streamlit) streamlit.kill();
+  if (assistant) assistant.kill();
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 1500).unref();
 }
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
-process.on("exit", () => streamlit && streamlit.kill());
+process.on("exit", () => {
+  if (streamlit) streamlit.kill();
+  if (assistant) assistant.kill();
+});
 
 if (require.main === module) {
   server.listen(PORT, "127.0.0.1", () => {
     console.log(`NeuroFusion AI portal:  http://localhost:${PORT}`);
     console.log(`Streamlit application:  http://localhost:${PORT}${BASE}/`);
+    startAssistant();
     startStreamlit();
   });
 }

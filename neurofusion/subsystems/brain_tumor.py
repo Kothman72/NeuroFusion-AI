@@ -9,6 +9,7 @@ import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
 from neurofusion import kaggle_models
+from neurofusion.assistant_widget import remember
 from neurofusion.paths import MODELS_DIR, NOTEBOOKS_DIR
 from neurofusion.results import Prediction
 from neurofusion.subsystems.base import SubsystemInfo
@@ -172,6 +173,7 @@ def render() -> None:
             try:
                 with st.spinner("Loading the model and analyzing the image..."):
                     prediction = predict(image_bytes)
+                remember(prediction)
                 render_result(prediction)
             except (ImportError, OSError, RuntimeError, ValueError) as exc:
                 logging.exception("Model loading or inference failed")

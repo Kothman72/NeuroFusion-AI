@@ -1,0 +1,18 @@
+/* Widgets are targeted through the .st-key-<key> classes set by key= in app.py. */
+.st-key-toolbar {
+  justify-content: flex-end;
+}
+
+.st-key-suggestions {
+  margin-top: 0.5rem;
+}
+
+.st-key-suggestions button {
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.st-key-suggestions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.25rem 0.75rem rgba(20, 107, 120, 0.2);
+}

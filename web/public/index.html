@@ -18,6 +18,9 @@
 </head>
 <body>
   <a class="skip-link" href="#modules">Skip to modules</a>
+  <div class="emergency-bar" role="note">
+    <div class="container">Medical emergency or sudden symptoms? Call your local emergency number now – do not use this app. <a href="/guide.html#emergency">Warning signs</a></div>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -25,8 +28,9 @@
         <img src="favicon.svg" alt="" width="32" height="32">
         <span>NeuroFusion <b>AI</b></span>
       </a>
-      <nav class="main-nav" aria-label="Main">
+      <nav class="main-nav" id="main-nav" aria-label="Main">
         <a href="#modules">Modules</a>
+        <a href="/guide.html">Health guide</a>
         <a href="#how">How it works</a>
         <a href="#safety">Safety</a>
       </nav>
@@ -38,6 +42,9 @@
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
         </button>
         <a class="btn btn-primary" href="/app/">Open application</a>
+        <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -119,10 +126,14 @@
   <footer class="site-footer">
     <div class="container">
       <span>NeuroFusion AI – research prototype</span>
-      <a href="/app/system">System &amp; models</a>
+      <span><a href="/guide.html">Health guide</a> · <a href="/app/system">System &amp; models</a></span>
     </div>
   </footer>
 
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script src="common.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="/assistant/widget.js" defer></script>
 </body>
 </html>

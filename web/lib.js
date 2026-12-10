@@ -5,10 +5,23 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const MANIFEST = path.join(__dirname, "data", "modules.json");
+const GUIDANCE = path.join(__dirname, "data", "guidance.json");
 
 function loadModules() {
   const { modules } = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
   return modules;
+}
+
+/** General health guidance per condition; each module key must belong to a known module. */
+function loadGuidance() {
+  const guidance = JSON.parse(fs.readFileSync(GUIDANCE, "utf8"));
+  const known = new Set(loadModules().map((module) => module.key));
+  for (const condition of guidance.conditions) {
+    for (const key of condition.modules) {
+      if (!known.has(key)) throw new Error(`guidance "${condition.key}" refers to unknown module "${key}"`);
+    }
+  }
+  return guidance;
 }
 
 function fileSizeMb(relativePath) {
@@ -42,4 +55,4 @@ function summarize(modules) {
   };
 }
 
-module.exports = { modulesWithStatus, summarize, loadModules };
+module.exports = { modulesWithStatus, summarize, loadModules, loadGuidance };

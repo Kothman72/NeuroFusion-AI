@@ -7,6 +7,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+from neurofusion.assistant_widget import remember
 from neurofusion.paths import MODELS_DIR, NOTEBOOKS_DIR
 from neurofusion.results import Prediction
 from neurofusion.subsystems.base import SubsystemInfo
@@ -215,5 +216,7 @@ def render() -> None:
         values = render_inputs()
         submitted = st.form_submit_button("Predict", type="primary", icon=":material/psychology:")
     if submitted:
-        render_result(predict(values))
+        prediction = predict(values)
+        remember(prediction)
+        render_result(prediction)
     render_model_card()

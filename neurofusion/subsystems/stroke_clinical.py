@@ -8,6 +8,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+from neurofusion.assistant_widget import remember
 from neurofusion.paths import DATA_DIR, MODELS_DIR, NOTEBOOKS_DIR
 from neurofusion.results import Prediction
 from neurofusion.subsystems import stroke_features
@@ -211,5 +212,7 @@ def render() -> None:
             "Predict risk", type="primary", icon=":material/stethoscope:", key="stroke_predict"
         )
     if submitted:
-        render_result(predict(patient, mode))
+        prediction = predict(patient, mode)
+        remember(prediction)
+        render_result(prediction)
     render_model_card()

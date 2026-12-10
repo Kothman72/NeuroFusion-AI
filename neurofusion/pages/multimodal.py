@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from neurofusion import APP_NAME, __version__
+from neurofusion.assistant_widget import remember
 from neurofusion.results import Prediction
 from neurofusion.subsystems import IMAGE_KEYS, MODULES, alzheimer, brain_tumor, epilepsy
 from neurofusion.subsystems import stroke_ct, stroke_clinical
@@ -161,6 +162,9 @@ def render() -> None:
     if run:
         with st.spinner("Running models (the first run loads TensorFlow)..."):
             st.session_state[RESULTS_KEY] = _run(payloads)
+            for result in st.session_state[RESULTS_KEY].values():
+                if isinstance(result, Prediction):  # failed modules are stored as error strings
+                    remember(result)
             st.session_state["fusion_case_snapshot"] = case_ref
 
     results = st.session_state.get(RESULTS_KEY)

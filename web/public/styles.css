@@ -242,8 +242,16 @@ details.classes li { font-size: .78rem; padding: .15rem .55rem; border: 1px soli
 @media (max-width: 860px) {
   .hero-inner, .safety { grid-template-columns: 1fr; }
   .main-nav { display: none; }
+  .main-nav.open {
+    display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); padding: .5rem 1.25rem;
+  }
+  .main-nav.open a { padding: .8rem 0; font-size: 1.05rem; }
+  .header-actions .menu-button { display: grid; }
   .header-actions { margin-left: auto; }
   .status-pill #app-status-text { display: none; }
+  .guide-layout { grid-template-columns: 1fr; }
+  .guide-toc { position: static; }
 }
 @media (max-width: 520px) {
   .header-actions .btn { display: none; }
@@ -251,4 +259,54 @@ details.classes li { font-size: .78rem; padding: .15rem .55rem; border: 1px soli
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Emergency bar, menu button, back to top */
+.main-nav a, .brand, .header-actions .btn, .status-pill { white-space: nowrap; }
+@media (max-width: 1100px) { .status-pill #app-status-text { display: none; } }
+.emergency-bar { background: var(--bad); color: #fff; font-size: .9rem; font-weight: 600; padding: .4rem 0; text-align: center; }
+.emergency-bar a { color: #fff; }
+:root[data-theme="dark"] .emergency-bar { background: #7a1e17; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .emergency-bar { background: #7a1e17; } }
+.menu-button { display: none; }
+.site-header .container { position: relative; }
+.back-to-top {
+  position: fixed; right: 1.4rem; bottom: 5.6rem; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--primary); color: var(--on-primary);
+  font-size: 1.3rem; cursor: pointer; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; }
+.card-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+.card-actions .btn { flex: 1 1 auto; margin-top: 0; }
+
+/* Health guide */
+.guide-layout { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: start; }
+.guide-toc { position: sticky; top: 5rem; display: grid; gap: .75rem; }
+.toc-title { margin: 0; font-weight: 700; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.guide-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.guide-toc a { display: block; padding: .4rem .7rem; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }
+.guide-toc a:hover { background: var(--surface-2); }
+.guide-main > * + * { margin-top: 1.5rem; }
+.notice, .panel, .condition {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem;
+}
+.notice { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.plain-steps { margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .4rem; }
+.uncertain { margin: 0; padding: .8rem 1rem; border-radius: 10px; background: var(--surface-2); }
+.condition h2 { margin-bottom: .25rem; }
+.condition .modality { color: var(--primary); font-weight: 600; font-size: .9rem; }
+.list-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 1rem 0; }
+.list-card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+.list-card h4 { margin: 0 0 .5rem; font-size: 1rem; }
+.list-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+.list-card.urgent { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.result-note { margin: 0 0 1rem; font-size: .95rem; color: var(--muted); }
+.emergency-panel { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.emergency-panel ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+
+@media print {
+  .emergency-bar, .site-header, .guide-toc, .site-footer, .back-to-top, .card-actions { display: none !important; }
+  .guide-layout { display: block; }
+  body { background: #fff; color: #000; }
+  .condition { break-inside: avoid; }
 }

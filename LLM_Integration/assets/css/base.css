@@ -1,0 +1,12 @@
+/* Page-level look: subtle gradient wash and a narrower, centered reading column. */
+.stApp {
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgba(20, 107, 120, 0.16), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 0%, rgba(106, 79, 209, 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+.stMainBlockContainer {
+  max-width: 52rem;
+  padding-top: 5.5rem;
+}

@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from neurofusion import kaggle_models
+from neurofusion.assistant_widget import remember
 from neurofusion.paths import MODELS_DIR, NOTEBOOKS_DIR
 from neurofusion.results import Prediction
 from neurofusion.subsystems.base import SubsystemInfo
@@ -215,4 +216,5 @@ def render() -> None:
                 else:
                     with st.spinner("Loading model..."):
                         prediction = predict(data)
+                    remember(prediction)
                     render_result(prediction, image)

@@ -1,0 +1,9 @@
+{
+  "name": "neurofusion-chat-styles",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Style build for the NeuroFusion AI chatbot Streamlit page",
+  "scripts": {
+    "build": "node build_styles.js"
+  }
+}

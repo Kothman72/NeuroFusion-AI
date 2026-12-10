@@ -10,6 +10,7 @@ import streamlit as st
 from PIL import Image
 
 from neurofusion import kaggle_models
+from neurofusion.assistant_widget import remember
 from neurofusion.paths import MODELS_DIR, NOTEBOOKS_DIR
 from neurofusion.results import Prediction
 from neurofusion.subsystems.base import SubsystemInfo
@@ -311,5 +312,6 @@ def render() -> None:
                 "Kaggle credentials are configured."
             )
             return
+        remember(prediction)
         render_card(prediction)
     render_details(prediction, uploaded.name)

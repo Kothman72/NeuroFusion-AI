@@ -33,6 +33,37 @@ metrics and TXT/JSON export, CT preprocessing preview, Kaggle model download fal
 
 Checks: `.\.venv\Scripts\python.exe -m neurofusion.selfcheck` and `.\.venv\Scripts\python.exe -m pytest`.
 
+## Web portal (HTML / CSS / Node.js)
+
+`web/` holds a Node.js (Express) gateway and a static HTML/CSS/JS front door for the Streamlit app: a searchable model catalogue
+with data-type filters, a live application status, light/dark theme, a mobile menu, and a **Health guide** page
+(general information, symptoms, treatment approaches, recommendations and emergency signs for each condition, from
+`web/data/guidance.json`). The portal starts Streamlit itself and proxies it under `/app/`.
+
+```powershell
+cd web
+npm install            # first time only
+node server.js         # portal  -> http://localhost:3000   (application at /app/)
+node --test            # portal tests
+```
+
+## Care assistant (floating chat icon)
+
+Every page - the portal and every Streamlit page - shows a small chat icon at the lower right. It opens the **Care Assistant**,
+which explains epilepsy, stroke, Alzheimer's disease and brain tumors, helps patients understand the result they just
+obtained (the latest result of each module is passed to it) and gives general, educational advice. It follows the rules in
+`LLM_Integration/knowledge/model-guideline.md`: no diagnoses or doses, a doctor referral when it is unsure, emergency
+guidance for warning signs, and no discussion of the system's models, reliability or infrastructure.
+
+* `LLM_Integration/service.py` - the chat service (default `127.0.0.1:8600`; env `NF_ASSISTANT_PORT`). Serves `/widget.js`,
+  streams `/chat` and applies a rate limit. Requires `HF_TOKEN` in `LLM_Integration/.env`.
+* `LLM_Integration/widget/` - the self-contained widget (Shadow DOM, no dependencies).
+* `neurofusion/assistant_widget.py` - mounts the widget on every Streamlit page and remembers each module's latest result.
+* With the portal, `node server.js` starts the service (set `NF_SPAWN_ASSISTANT=0` to disable) and proxies it at `/assistant/`.
+  With `run_app.ps1` alone, the Streamlit app starts the service itself; the widget then talks to `localhost:8600`, so use
+  the app from the same machine.
+* The stand-alone chat page is still available: `streamlit run LLM_Integration\app.py`.
+
 ## Layout
 
 ```text
@@ -42,6 +73,8 @@ neurofusion/
   pages/                Home, Multimodal Assessment, System & Models
   kaggle_models.py      shared "download model from Kaggle notebook output" fallback
   selfcheck.py          loads every model and predicts once
+  assistant_widget.py   floating Care Assistant on every Streamlit page
+LLM_Integration/        Care Assistant: chat service, widget, retrieval, guardrails, knowledge/model-guideline.md
 models/<subsystem>/     trained models and metadata
 data/                   epilepsy and stroke CSV datasets
 notebooks/              training notebook of every subsystem (run them in the same .venv)
