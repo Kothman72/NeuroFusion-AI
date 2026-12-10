@@ -102,6 +102,7 @@ async def chat(request: Request) -> Response:
     except ValueError:
         payload = None
     history = _clean_history(payload.get("messages") if isinstance(payload, dict) else None)
+    log.info("chat request origin=%s valid=%s", request.headers.get("origin") or request.headers.get("referer") or "-", history is not None)
     if history is None:
         return JSONResponse({"error": "Invalid request."}, status_code=400)
     context = parse_context(payload.get("context"))

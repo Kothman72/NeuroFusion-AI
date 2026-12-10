@@ -14,6 +14,10 @@
     (currentScript && currentScript.dataset.api) ||
     (currentScript && currentScript.src ? currentScript.src.replace(/\/widget\.js(\?.*)?$/, "") : "/assistant")
   ).replace(/\/$/, "");
+  // The same service is reachable directly and, when the portal runs, through its /assistant proxy.
+  const BASES = [API, /\/assistant$/.test(API) ? "http://127.0.0.1:8600" : "/assistant"];
+  let baseIndex = 0;
+  let lastBase = API;
 
   const ICONS = {
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.8 8.8 0 0 1-3.6-.8L3 21l1.9-5.2a8.2 8.2 0 0 1-1.4-4.6A8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/><path d="M12 8v6M9 11h6"/></svg>',
@@ -217,44 +221,51 @@
     state.controller = new AbortController();
     let answer = "";
     try {
-      const send = () =>
-        fetch(`${API}/chat`, {
+      const send = () => {
+        lastBase = BASES[baseIndex];
+        return fetch(`${lastBase}/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ messages: state.messages.slice(-MAX_SENT), context: requestContext() }),
           signal: state.controller.signal,
         });
-      // The service may be restarting: retry a couple of times before showing an error.
-      let response;
+      };
+      // The service may be restarting or one route to it may be unreachable: retry for about ten seconds,
+      // alternating between the direct and the portal route until one answers.
       for (let attempt = 0; ; attempt++) {
         try {
-          response = await send();
-          if (![502, 503, 504].includes(response.status) || attempt >= 2) break;
+          const response = await send();
+          if (!response.ok || !response.body) {
+            const error = new Error(`HTTP ${response.status}`);
+            error.status = response.status;
+            error.retryable = [404, 502, 503, 504].includes(response.status);
+            throw error;
+          }
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            answer += decoder.decode(value, { stream: true });
+            reply.innerHTML = renderMarkdown(answer);
+            scrollDown();
+          }
+          answer += decoder.decode();
+          reply.innerHTML = renderMarkdown(answer);
+          break;
         } catch (error) {
-          if (error.name === "AbortError" || attempt >= 2) throw error;
+          const retryable = error.status === undefined || error.retryable;
+          if (error.name === "AbortError" || answer || !retryable || attempt >= 5) throw error;
+          baseIndex = (baseIndex + 1) % BASES.length;
+          await new Promise((resolve) => setTimeout(resolve, 2000));
         }
-        await new Promise((resolve) => setTimeout(resolve, 1500));
       }
-      if (!response.ok || !response.body) {
-        const error = new Error(String(response.status));
-        error.status = response.status;
-        throw error;
-      }
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        answer += decoder.decode(value, { stream: true });
-        reply.innerHTML = renderMarkdown(answer);
-        scrollDown();
-      }
-      answer += decoder.decode();
-      reply.innerHTML = renderMarkdown(answer);
     } catch (error) {
       if (error.name !== "AbortError") {
+        console.warn("NeuroFusion assistant request failed:", error.status || error.name, error.message);
         reply.classList.add("error");
-        reply.textContent = error.status === 429 ? BUSY_TEXT : ERROR_TEXT;
+        const code = error.status ? `HTTP ${error.status}` : "no connection";
+        reply.textContent = error.status === 429 ? BUSY_TEXT : `${ERROR_TEXT} (${code} – ${lastBase})`;
         reply.classList.remove("streaming");
         state.messages.pop();
         persist();

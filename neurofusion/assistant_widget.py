@@ -67,6 +67,8 @@ def mount(page_title: str = "") -> None:
         _ensure_service()
     config = {
         "src": "/assistant/widget.js" if portal else f"http://127.0.0.1:{PORT}/widget.js",
+        # Used when Streamlit is opened directly instead of through the portal, where /assistant does not exist.
+        "fallback": f"http://127.0.0.1:{PORT}/widget.js" if portal else "",
         "context": {"page": page_title, "results": list(st.session_state.get(CONTEXT_KEY, {}).values())},
     }
     # "</" must not appear inside the inline script.
@@ -78,12 +80,18 @@ def mount(page_title: str = "") -> None:
   window.__nfAssistantContext = cfg.context;
   if (window.NeuroFusionAssistant) {{ window.NeuroFusionAssistant.setContext(cfg.context); return; }}
   if (document.getElementById("nf-assistant-script")) return;
-  var s = document.createElement("script");
-  s.id = "nf-assistant-script";
-  s.src = cfg.src;
-  s.async = true;
-  s.onerror = function () {{ s.remove(); }};  // lets the next rerun try again
-  document.head.appendChild(s);
+  function load(src, next) {{
+    var s = document.createElement("script");
+    s.id = "nf-assistant-script";
+    s.src = src;
+    s.async = true;
+    s.onerror = function () {{
+      s.remove();  // lets the next rerun try again
+      if (next) load(next, "");
+    }};
+    document.head.appendChild(s);
+  }}
+  load(cfg.src, cfg.fallback);
 }})();
 </script>""",
         unsafe_allow_javascript=True,
